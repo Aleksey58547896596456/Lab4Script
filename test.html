@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест классов Author</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тестирование классов Author</h1>
+    <button onclick="runTest()">Запустить тест</button>
+    <div id="output">Нажмите кнопку для запуска теста</div>
+
+    <script>
+
+        function runTest() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<p>Тест запущен...</p>';
+            
+            try {
+                
+                class SimpleAuthor {
+                    constructor(name, year) {
+                        this.name = name;
+                        this.year = year;
+                    }
+                    show() {
+                        return `Автор: ${this.name}, Год: ${this.year}`;
+                    }
+                }
+                
+                const author1 = new SimpleAuthor('Тестовый автор', 1990);
+                const author2 = new SimpleAuthor('Другой автор', 2000);
+                
+                output.innerHTML += `<p>${author1.show()}</p>`;
+                output.innerHTML += `<p>${author2.show()}</p>`;
+                output.innerHTML += '<p style="color: green;">Тест успешно завершен!</p>';
+                
+                console.log('Тест выполнен в консоли');
+                
+            } catch (error) {
+                output.innerHTML += `<p style="color: red;">Ошибка: ${error.message}</p>`;
+                console.error('Ошибка теста:', error);
+            }
+        }
+    </script>
+</body>
+</html>

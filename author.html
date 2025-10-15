@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Классы Author и FamousAuthor - Полная реализация</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .output {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            margin: 15px 0;
+        }
+        .method-demo {
+            background: #e8f4fc;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        code {
+            background: #2c3e50;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Демонстрация классов Author и FamousAuthor</h1>
+        
+        <h2>📖 Родительский класс Author</h2>
+        <div class="output" id="author-output"></div>
+        
+        <h2>🌟 Дочерний класс FamousAuthor</h2>
+        <div class="output" id="famous-output"></div>
+        
+        <h2>🔧 Демонстрация методов</h2>
+        <div class="output" id="methods-output"></div>
+        
+        <h2>📝 Консольный вывод</h2>
+        <div class="output" id="console-output"></div>
+    </div>
+
+    <script>
+        // ========== РОДИТЕЛЬСКИЙ КЛАСС AUTHOR ==========
+        class Author {
+            #name;
+            #birthYear;
+            #isAlive;
+
+            constructor(name = "Unknown", birthYear = 1800, isAlive = false) {
+                this.#name = name;
+                this.#birthYear = birthYear;
+                this.#isAlive = isAlive;
+            }
+
+          
+            get name() { return this.#name; }
+            get birthYear() { return this.#birthYear; }
+            get isAlive() { return this.#isAlive; }
+
+            set name(value) { 
+                if (typeof value === 'string' && value.length > 0) {
+                    this.#name = value;
+                }
+            }
+            set birthYear(value) {
+                if (typeof value === 'number' && value > 0) {
+                    this.#birthYear = value;
+                }
+            }
+            set isAlive(value) {
+                if (typeof value === 'boolean') {
+                    this.#isAlive = value;
+                }
+            }
+
+           
+            show() {
+                const info = `Автор: ${this.#name}, Год рождения: ${this.#birthYear}, Жив: ${this.#isAlive}`;
+                console.log(info);
+                this.addToConsole(info);
+                return info;
+            }
+
+            delete() {
+                this.#name = "DELETED";
+                this.#birthYear = 0;
+                this.#isAlive = false;
+                const message = 'Экземпляр автора удален';
+                console.log(message);
+                this.addToConsole(message);
+                return message;
+            }
+
+            copy() {
+                return this;
+            }
+
+            
+            #calculateCurrentAge() {
+                if (this.#isAlive) {
+                    return new Date().getFullYear() - this.#birthYear;
+                }
+                return null;
+            }
+
+           
+            static clone(original) {
+                return new Author(original.name, original.birthYear, original.isAlive);
+            }
+
+            
+            addToConsole(message) {
+                const consoleOutput = document.getElementById('console-output');
+                const p = document.createElement('p');
+                p.textContent = message;
+                consoleOutput.appendChild(p);
+            }
+        }
+
+     
+        class FamousAuthor extends Author {
+            #awards;
+
+            constructor(name = "Unknown", birthYear = 1800, isAlive = false, awards = []) {
+                super(name, birthYear, isAlive);
+                this.#awards = awards;
+            }
+
+            get awards() { return [...this.#awards]; }
+            set awards(value) { 
+                if (Array.isArray(value)) {
+                    this.#awards = value; 
+                }
+            }
+
+            show() {
+                const awardsText = this.#awards.length > 0 ? this.#awards.join(', ') : 'нет наград';
+                const info = `⭐ Известный автор: ${this.name}, Год рождения: ${this.birthYear}, Награды: ${awardsText}`;
+                console.log(info);
+                this.addToConsole(info);
+                return info;
+            }
+
+            delete() {
+                this.#awards = [];
+                const result = super.delete();
+                const message = result + ' (включая награды)';
+                console.log(message);
+                this.addToConsole(message);
+                return message;
+            }
+
+            copy() {
+                return new FamousAuthor(this.name, this.birthYear, this.isAlive, [...this.#awards]);
+            }
+
+            static clone(original) {
+                return new FamousAuthor(original.name, original.birthYear, original.isAlive, [...original.awards]);
+            }
+        }
+
+       
+        function demonstrateClasses() {
+            const authorOutput = document.getElementById('author-output');
+            const famousOutput = document.getElementById('famous-output');
+            const methodsOutput = document.getElementById('methods-output');
+
+           
+            authorOutput.innerHTML = '<h3>Создаем обычного автора:</h3>';
+            const simpleAuthor = new Author('Иван Тургенев', 1818, false);
+            authorOutput.innerHTML += `<p>${simpleAuthor.show()}</p>`;
+
+            
+            famousOutput.innerHTML = '<h3>Создаем известных авторов:</h3>';
+            
+         
+            const famousAuthors = [
+                new FamousAuthor('Лев Толстой', 1828, false, ['Нобелевская премия по литературе']),
+                new FamousAuthor('Анна Ахматова', 1889, false, ['Премия Этна-Таормина', 'Международная поэтическая премия'])
+            ];
+
+           
+            famousAuthors.forEach(author => {
+                famousOutput.innerHTML += `<p>${author.show()}</p>`;
+            });
+
+            
+            methodsOutput.innerHTML = '<h3>Тестируем все методы:</h3>';
+
+          
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Геттеры:</strong> ${famousAuthors[0].name}, ${famousAuthors[0].birthYear}, ${famousAuthors[0].awards.join(', ')}
+            </div>`;
+
+            
+            famousAuthors[0].name = 'Александр Пушкин';
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Сеттер имени:</strong> Новое имя: ${famousAuthors[0].name}
+            </div>`;
+
+            
+            const copiedAuthor = famousAuthors[0].copy();
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Метод copy():</strong> ${copiedAuthor === famousAuthors[0] ? 'Возвращает ту же ссылку' : 'Создает новый объект'}
+            </div>`;
+
+            
+            const clonedAuthor = FamousAuthor.clone(famousAuthors[1]);
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Метод clone():</strong> ${clonedAuthor === famousAuthors[1] ? 'Тот же объект' : 'Новый объект (правильно!)'}
+            </div>`;
+
+            
+            const deleteResult = famousAuthors[0].delete();
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Метод delete():</strong> ${deleteResult}
+            </div>`;
+
+            
+            methodsOutput.innerHTML += `<div class="method-demo">
+                <strong>Приватный метод:</strong> #calculateCurrentAge() - доступен только внутри класса
+            </div>`;
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', demonstrateClasses);
+    </script>
+</body>
+</html>
